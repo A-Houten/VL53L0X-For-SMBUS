@@ -1,4 +1,5 @@
-#(^_^(^_^)^_^)# Translation of the VL53L0X TOF Laser Sensor Library by Pololu
+"""
+(^_^(^_^)^_^)# Translation of the VL53L0X TOF Laser Sensor Library by Pololu
 #(^_^(^_^)^_^)# https://github.com/pololu/vl53l0x-arduino/blob/master/VL53L0X.cpp
 # VCSEL: Vertical  Cavity Surface Emitting Laser
     # Emits 940 nm light pulse
@@ -8,17 +9,17 @@
     # An arbitrary measurement of time
     # Must be decoded into microseconds to be used
 # us = micro seconds
-
+"""
 import smbus
 import RPi.GPIO as GPIO
 import time
 
 # Constants
 bus = smbus.SMBus(1)
-Default_I2C_ADDR = 0x29
+DEFAULT_I2C_ADDR = 0x29
 
 
-Pi_Compatible_Voltage = 2.8    # Define what voltage the sensor uses
+PI_COMPATIBLE_VOLTAGE = 2.8    # Define what voltage the sensor uses
                                 # Defaults to 1.8 I think
 
 
@@ -210,7 +211,7 @@ class VL53L0X:
     ):
         # Object Parameters
         self.xshut = this_sensor_xshut_pin
-        self.i2c_addr = Default_I2C_ADDR
+        self.i2c_addr = DEFAULT_I2C_ADDR
         self.new_addr = new_i2c_addr
 
         self.volt_mode = volt
@@ -407,7 +408,7 @@ class VL53L0X:
         if enables.final_range == 1:
             budget_us += (timeouts.final_range_us + FinalRangeOverhead)
 
-        measurement_timing_budget = budget_us
+        
         return budget_us
 
 
@@ -539,16 +540,23 @@ class VL53L0X:
         return True
 
 
-def push_addr_updates(sensor_list, xshut_list):
-    for pin in xshut_list:
-        GPIO.output(pin, GPIO.LOW)
+def push_addr_updates(sensor_list: list):
+    """
+    Pushes the address updates
+
+    Pulls each sensors associated x-shut pin low
+        by:
+            Looping through sensor list
+            taking each sensors xshut attribut
+            and using it to pull the pin low
+    
+    Then loops through sensor list again
+    Raises one sensor high
+    Then calls its update_address() method 
+    """
+    for sensor in sensor_list:
+        GPIO.output(sensor.xshut, GPIO.LOW)
 
     for sensor in sensor_list:
         GPIO.pin(sensor.xshut, GPIO.HIGH)
         sensor.update_address()
-        
-
-
-
-
-

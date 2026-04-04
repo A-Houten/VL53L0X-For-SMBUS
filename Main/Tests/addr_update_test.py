@@ -5,7 +5,7 @@ import VL53L0X as vl
 
 sensor1_xshut = 16
 sensor2_xshut = 20
-AllSensor_xshut = [sensor1_xshut, sensor2_xshut]
+
 
 GPIO.setwarning(False)
 GPIO.setmode(GPIO.BCM)
@@ -26,7 +26,7 @@ SensorList = [sensor1, sensor2]
 
 
 def main():
-    vl.push_addr_updates(SensorList, AllSensor_xshut)
+    vl.push_addr_updates(SensorList)
 
 
 main()
