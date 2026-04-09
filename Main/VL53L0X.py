@@ -373,7 +373,9 @@ class VL53L0X:
 
         final_range_timeout_us = budget_us - used_budget_us
 
-        final_range_timeout_mclks = self.timeout_us_mclks(final_range_timeout_us, timeouts.final_range_period)
+        final_range_timeout_mclks = int(round(self.timeout_us_mclks(final_range_timeout_us, timeouts.final_range_period)))
+        print(final_range_timeout_mclks)
+        print(type(final_range_timeout_mclks))
         if enables.pre_range == 1:
             final_range_timeout_mclks += timeouts.pre_range_mclks
 
