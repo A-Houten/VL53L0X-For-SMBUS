@@ -347,7 +347,7 @@ class VL53L0X:
         DssOverhead = 690
         PreRangeOverhead = 660
         FinalRangeOverhead = 550
-
+            
         # Budget in Micro Seconds
         used_budget_us = StartOverhead + EndOverhead
 
@@ -452,20 +452,23 @@ class VL53L0X:
         return return_var
 
     def encode_timeout(self, timeout_mclks):
-        ls_byte = 0 # Least significant byte
-        ms_byte = 0 # Most significant byte
+        if timeout_mclks < 0:
+            raise ValueError("timeout_mclks must be non-negative")
 
-        if timeout_mclks > 0:
-            ls_byte = timeout_mclks - 1
+        # Pololu behavior: if timeout_mclks == 0, return 0
+        if timeout_mclks == 0:
+            return 0
 
-            while (ls_byte & 0xFFFFFF00) > 0:
-                ls_byte >>= 1 # >>= is shifting a bit to the right and assigning it a value
-                ms_byte += 1
+        ls_byte = timeout_mclks - 1
+        ms_byte = 0
 
-            return (ms_byte << 8) | (ls_byte & 0xFF)
+        # Shift ls_byte right until it fits in 8 bits
+        while ls_byte > 0xFF:
+            ls_byte >>= 1
+            ms_byte += 1
 
-        else:
-            raise EncodeError("Failed to encode!")
+        return (ms_byte << 8) | (ls_byte & 0xFF)
+
 
 
     # Continuous ranging mode makes the sensor continuously take range measurements
