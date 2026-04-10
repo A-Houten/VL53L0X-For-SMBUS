@@ -1,5 +1,5 @@
 ## Author: Adam Houtenville
-## Contributors: ***Add Your Name Here if You Contributed***
+## Contributors: **Add Your Name Here if You Contributed**
 
 ## Project Houtenville
 A Python driver (translated from VL53L0X for Arduino library by Kevin Pololu*) for the VL53L0X time-of-flight sensor focused on continuous ranging and address management.
@@ -38,7 +38,7 @@ Documents/
 5. Open a pull request with a summary of the work, any assumptions, and any test evidence.
 6. Include updated documentation when a behavior or API changes.
 7. Include evidence of the change working as intended
-   a. .mp4 video files or .mp
+
 
 
 ## Areas for Contribution
@@ -46,35 +46,9 @@ These are useful places to contribute next:
 
 - **Single-Shot Mode**
   - Add support for VL53L0X single-shot ranging in `Main/VL53L0X.py`.
-  - Add tests validating one-off measurement requests and returned distance values.
-- **Type Annotations and Docstrings**
-  - Add full Python type hints across the driver and tests.
-  - Document public functions and classes with clear docstrings.
-  - Improve existing comments and API descriptions.
+  - Add test file validating one-off measurement requests and returned distance values.
+- **Type Annotations**
+   - This is a great way to familiarize yourself with the project. Read through the functions and internal methods in `Main/VL53L0X`. Look at what type each argument and variable should be. Annotate it in the Python style: `variable: type = value`. 
 
 
-## Documentation Outline
-Use this outline when documenting changes or new features:
-
-1. Purpose
-   - Why the change was made.
-   - What problem or limitation it solves.
-2. Scope
-   - Which files and modules were affected.
-   - What behavior changed.
-3. Usage
-   - Example usage of the new or updated API.
-   - Any configuration values or parameters.
-4. Testing
-   - What tests were added or updated.
-   - How to run the tests.
-
-
-Example documentation note:
-
-- Added `single_shot()` to `Main/VL53L0X.py`.
-- Created `Main/Tests/single_shot_test.py`.
-- Updated README with usage example and contribution details.
-
-
-
+## Contributions: **Add Your Contribution Notes Here
