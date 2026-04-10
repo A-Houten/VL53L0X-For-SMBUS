@@ -10,6 +10,7 @@
     # Must be decoded into microseconds to be used
 # us = micro seconds
 """
+
 import smbus
 import RPi.GPIO as GPIO
 import time
@@ -20,10 +21,10 @@ DEFAULT_I2C_ADDR = 0x29
 
 
 PI_COMPATIBLE_VOLTAGE = 2.8    # Define what voltage the sensor uses
-                                # Defaults to 1.8 I think
 
 
-#Default
+
+# Default
 
 
 # Registry
@@ -112,14 +113,24 @@ ALGO_PHASECAL_CONFIG_TIMEOUT                = 0x30
 VcselPeriodPreRange = 0
 VcselPeriodFinalRange = 1
 
-# These may need to be in the class
+
 def write_byte_8(i2c_addr, byte_addr, byte):
+    """
+    8 bit write using smbus
+
+    parameters:
+        i2c_addr: hex
+        byte_addr: hex
+        byte: hex
+    """
     bus.write_byte_data(i2c_addr, byte_addr, byte)
     time.sleep(0.005)
 
-# for 16-bit big-endian format data
-def write_byte_16(i2c_addr, byte_addr, byte):
 
+def write_byte_16(i2c_addr, byte_addr, byte):
+    """
+    16-bit write using smbus
+    """
 
     # & 0xFF ensures only 8 bits are held
     high_byte = (byte >> 8) & 0xFF
@@ -130,7 +141,10 @@ def write_byte_16(i2c_addr, byte_addr, byte):
 
 # For 32-bit data to be written in big endian format
 def write_byte_32(i2c_addr, byte_addr, byte):
-    # Splits up the 32-bit data into its 8-bit parts
+    """32 bit write using smbus
+    Splits up the 32-bit data into its 8-bit parts
+    and writes them one at a time
+    """
     byte1 = (byte >> 24) & 0xFF # Most Significant
     byte2 = (byte >> 16) & 0xFF
     byte3 = (byte >> 8) & 0xFF
@@ -141,10 +155,16 @@ def write_byte_32(i2c_addr, byte_addr, byte):
 
 
 def read_byte_8(i2c_addr, byte_addr):
+    """
+    8-bit read using smbus
+    """
     return bus.read_byte_data(i2c_addr, byte_addr)
 
 # for 16-bit big-endian format data
 def read_byte_16(i2c_addr, byte_addr):
+    """
+    16-bit read using smbus
+    """
     # Converts data into 16-bit format by
     # creating two lists with half the data (high and low priority)
     # then shifting the first left by 8 positions and combining them
@@ -157,8 +177,11 @@ GPIO.setwarnings(False)
 GPIO.setmode(GPIO.BCM)
 
 
-# Turns gpio pin to low (xshut off - turn off sensor)
+
 def gpio_low(gpio_pin):
+    """
+    # Turns gpio pin to low (xshut off - turn off sensor)
+    """
     GPIO.output(gpio_pin, GPIO.LOW)
 
 # Turns gpio pin to high (xshut on - turn on sensor)
