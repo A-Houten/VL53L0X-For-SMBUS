@@ -51,4 +51,4 @@ These are useful places to contribute next:
    - This is a great way to familiarize yourself with the project. Read through the functions and internal methods in `Main/VL53L0X`. Look at what type each argument and variable should be. Annotate it in the Python style: `variable: type = value`. 
 
 
-## Contributions: **Add Your Contribution Notes Here
+## Contributions: **Add Your Contribution Notes Here**
