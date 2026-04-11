@@ -232,6 +232,19 @@ class VL53L0X:
                 sig_rate_limit:float,
                 io_timeout
     ):
+        """
+        Constructor for the sensor class. Handles sensor initialization
+        Attributes:
+                    xshut: int = The number corresponding to the GPIO pin for the xshut pin
+                    i2c_addr: hex = The default I2C address (0x29)
+                    new_addr: hex = address to be changed to passed in at instantiation
+                    volt_mode: float = This may be unneccessary !!!
+                    srl: float: Controls how strong a signal can be detected as valid
+                    stop_variable: ? = No one really knows what this is but it is used in a few places
+                                        to stop the sensor
+                    io_timeout: int: How long the sensor has to respond before an error is raised (ms)
+                    
+        """
         # Object Parameters
         self.xshut = this_sensor_xshut_pin
         self.i2c_addr = DEFAULT_I2C_ADDR
@@ -240,7 +253,7 @@ class VL53L0X:
         self.volt_mode = volt
         self.srl = sig_rate_limit
         self.stop_variable = read_byte_8(self.i2c_addr, 0x91)
-        self.io_timeout = io_timeout # How long the sensor has to respond before an error is raised
+        self.io_timeout = io_timeout    # 
         self.enables = ""
         self.timeouts = ""
 
@@ -255,8 +268,8 @@ class VL53L0X:
         write_byte_8(self.i2c_addr, VHV_CONFIG_PAD_SCL_SDA__EXTSUP_HV, trash_byte | 0x01)
 
 
-        # "Set I2C standard mode"
-        write_byte_8(self.i2c_addr, 0x88, 0x00)
+        
+        write_byte_8(self.i2c_addr, 0x88, 0x00)  # "Set I2C standard mode"
 
         write_byte_8(self.i2c_addr, 0x80, 0x01)
         write_byte_8(self.i2c_addr, 0xFF, 0x01)
@@ -306,11 +319,8 @@ class VL53L0X:
 
         print("Yay It Initialized")
 
-
-
-
-    # All GPIO pins must be set to HIGH before call
-    def update_addr(self):
+    
+    def update_addr(self):  # x-shut must be high for this to work
 
         # Change the sensors address to the new address
         write_byte_8(self.i2c_addr, I2C_SLAVE_DEVICE_ADDRESS, self.new_addr)
@@ -517,7 +527,7 @@ class VL53L0X:
         write_byte_8(self.i2c_addr, SYSRANGE_START, 0x04)
 
     def stop_continuous(self):
-        write_byte_8(self.i2c_addr, SYSRANGE_START, 0x01) # Set it to single shot mode which isn't used here
+        write_byte_8(self.i2c_addr, SYSRANGE_START, 0x01)
         write_byte_8(self.i2c_addr, 0xFF, 0x01)
         write_byte_8(self.i2c_addr, 0x00, 0x00)
         write_byte_8(self.i2c_addr, 0x91, 0x00)
@@ -559,7 +569,7 @@ class VL53L0X:
         while (read_byte_8(self.i2c_addr, RESULT_INTERRUPT_STATUS) & 0x07) == 0:
             end_timeout = time.perf_counter()
             elapsed_time = end_timeout - start_timeout
-            if elapsed_time > self.io_timeout / 1000: # convert timeout to milliseconds
+            if elapsed_time > self.io_timeout / 1000:   # Convert timeout to ms
                 return False
 
         write_byte_8(self.i2c_addr, SYSTEM_INTERRUPT_CLEAR, 0x01)
